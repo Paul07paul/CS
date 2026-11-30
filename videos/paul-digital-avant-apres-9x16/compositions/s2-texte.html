@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #s2-root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 30%, #3A3D44 0%, #26282D 60%, #1B1C20 100%); }
+        .s2-card { position: absolute; left: 90px; top: 330px; width: 900px; height: 1150px; border-radius: 30px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px rgba(0,0,0,0.55); }
+        #s2-back { background: #D9DBE0; }
+        #s2-back .ln { position: absolute; left: 60px; height: 22px; border-radius: 11px; background: #C3C6CD; }
+        #s2-doc { position: absolute; left: 0; top: 0; width: 900px; height: 1303px; filter: grayscale(1); }
+        #s2-mark { position: absolute; left: 22px; top: 158px; width: 860px; height: 30px; border-radius: 6px; background: rgba(255,214,0,0.45); mix-blend-mode: multiply; }
+        .s2-say { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 800; font-size: 64px; letter-spacing: -0.02em; color: #F2F3F5; }
+        #s2-t1 { top: 1560px; }
+        #s2-t2 { top: 1560px; }
+        #s2-zz { position: absolute; left: 860px; top: 250px; font-weight: 900; font-size: 70px; color: #B9BDC6; }
+      </style>
+      <div id="s2-root" data-composition-id="s2-texte" data-width="1080" data-height="1920">
+        <div id="s2-back" class="s2-card">
+          <div class="ln" style="top:80px;width:520px"></div><div class="ln" style="top:140px;width:760px"></div><div class="ln" style="top:180px;width:700px"></div><div class="ln" style="top:220px;width:740px"></div><div class="ln" style="top:300px;width:640px"></div><div class="ln" style="top:340px;width:780px"></div>
+        </div>
+        <div id="s2-card" class="s2-card">
+          <div id="s2-scroll"><img id="s2-doc" src="assets/img/description.jpg" /><div id="s2-mark"></div></div>
+        </div>
+        <div id="s2-zz">z z z</div>
+        <div id="s2-t1" class="s2-say">3 lignes lues…</div>
+        <div id="s2-t2" class="s2-say">…annonce suivante.</div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          tl.from(["#s2-card", "#s2-back"], { y: 700, opacity: 0, duration: 0.6, ease: "power3.out" }, 0);
+          // "Le visiteur fait défiler…": slow, flat scroll through the wall of text
+          tl.fromTo("#s2-scroll", { y: 0 }, { y: -150, duration: 3.4, ease: "sine.inOut", immediateRender: false }, 0.6);
+          // "…lit trois lignes…": a marker drags over three lines, then gives up
+          tl.from("#s2-mark", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.35, ease: "none" }, 1.7);
+          tl.to("#s2-mark", { y: 27, duration: 0.3, ease: "power1.inOut" }, 2.15);
+          tl.to("#s2-mark", { y: 54, duration: 0.3, ease: "power1.inOut" }, 2.6);
+          tl.to("#s2-mark", { opacity: 0, duration: 0.3 }, 3.1);
+          tl.from("#s2-t1", { opacity: 0, y: 30, duration: 0.4, ease: "power2.out" }, 2.2);
+          tl.fromTo("#s2-zz", { opacity: 0, y: 20, scale: 0.6 }, { opacity: 1, y: -30, scale: 1, duration: 1.0, ease: "sine.out", immediateRender: false }, 2.4);
+          // "…et passe à l'annonce suivante": swiped away
+          tl.to("#s2-t1", { opacity: 0, y: -30, duration: 0.25 }, 3.3);
+          tl.to("#s2-card", { x: -1400, rotation: -14, duration: 0.45, ease: "power3.in" }, 3.45);
+          tl.to("#s2-zz", { opacity: 0, duration: 0.2 }, 3.45);
+          tl.from("#s2-t2", { opacity: 0, y: 30, duration: 0.4, ease: "power2.out" }, 3.6);
+          window.__timelines["s2-texte"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #s1-root { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 80% at 50% 30%, #3A3D44 0%, #26282D 60%, #1B1C20 100%); }
+        #s1-tag { position: absolute; left: 540px; top: 300px; height: 64px; padding: 0 30px; margin-left: 0; border-radius: 32px; display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 30px; letter-spacing: 0.3em; color: #E6E8EC; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18); }
+        #s1-tag i { width: 16px; height: 16px; border-radius: 8px; background: #9AA0AA; display: block; }
+        .s1-say { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 800; font-size: 72px; line-height: 1.08; letter-spacing: -0.02em; color: #F2F3F5; }
+        .s1-say .w { display: inline-block; }
+        #s1-q1 { top: 360px; }
+        #s1-q2 { top: 445px; }
+        #s1-win { position: absolute; left: 40px; top: 660px; width: 1000px; height: 800px; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px rgba(0,0,0,0.55); border: 1.5px solid rgba(255,255,255,0.25); }
+        #s1-bar { position: absolute; left: 0; top: 0; width: 1000px; height: 50px; background: #E9EAEE; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+        #s1-bar i { width: 13px; height: 13px; border-radius: 7px; background: #C5C8CE; display: block; }
+        #s1-url { margin-left: 20px; height: 30px; width: 520px; border-radius: 15px; background: #fff; }
+        #s1-view { position: absolute; left: 0; top: 50px; width: 1000px; height: 750px; overflow: hidden; }
+        #s1-shot { position: absolute; left: 0; top: 0; width: 1000px; height: 750px; }
+        .s1-hl { position: absolute; border: 4px dashed #FF6B6B; border-radius: 14px; background: rgba(255,80,80,0.08); }
+        #s1-h1 { left: 84px; top: 96px; width: 712px; height: 356px; }
+        #s1-h2 { left: 84px; top: 470px; width: 420px; height: 320px; }
+        .s1-chip { position: absolute; height: 66px; padding: 0 28px; border-radius: 33px; display: flex; align-items: center; font-weight: 800; font-size: 30px; color: #fff; background: #E25555; box-shadow: 0 12px 30px rgba(0,0,0,0.4); white-space: nowrap; }
+        #s1-c1 { left: 560px; top: 1150px; }
+        #s1-c2 { left: 520px; top: 1490px; }
+      </style>
+      <div id="s1-root" data-composition-id="s1-avant" data-width="1080" data-height="1920">
+        <div id="s1-q1" class="s1-say"></div>
+        <div id="s1-q2" class="s1-say"></div>
+        <div id="s1-win">
+          <div id="s1-bar"><i></i><i></i><i></i><div id="s1-url"></div></div>
+          <div id="s1-view"><img id="s1-shot" src="assets/img/listing.jpg" /></div>
+          <div id="s1-h1" class="s1-hl"></div>
+          <div id="s1-h2" class="s1-hl"></div>
+        </div>
+        <div id="s1-c1" class="s1-chip">Quelques photos</div>
+        <div id="s1-c2" class="s1-chip">Un long texte…</div>
+      </div>
+      <script>
+        (function () {
+          // "Votre annonce ressemble à ça ?" word by word
+          const lines = [["s1-q1", "Votre annonce"], ["s1-q2", "ressemble à ça ?"]];
+          const ws = [];
+          lines.forEach(([id, txt]) => {
+            const host = document.getElementById(id);
+            txt.split(" ").forEach((w, i, a) => {
+              const s = document.createElement("span");
+              s.className = "w"; s.textContent = w; host.appendChild(s); ws.push(s);
+              if (i < a.length - 1) host.appendChild(document.createTextNode(" "));
+            });
+          });
+          const tl = gsap.timeline({ paused: true });
+          ws.forEach((w, i) => tl.from(w, { opacity: 0, y: 30, duration: 0.35, ease: "power2.out" }, 0.75 + i * 0.28));
+          // the listing slides up, flat and grey: nothing moves, nothing stands out
+          gsap.set("#s1-shot", { filter: "grayscale(0.65) brightness(0.95)" });
+          tl.from("#s1-win", { y: 500, opacity: 0, duration: 0.8, ease: "power3.out" }, 0.3);
+          tl.fromTo("#s1-shot", { scale: 1 }, { scale: 1.06, transformOrigin: "40% 30%", duration: 5.6, ease: "none", immediateRender: false }, 0.5);
+          // "Quelques photos…"
+          tl.from("#s1-h1", { opacity: 0, scale: 1.08, duration: 0.35, ease: "power2.out" }, 3.25);
+          tl.from("#s1-c1", { opacity: 0, scale: 0.5, duration: 0.4, ease: "back.out(2)" }, 3.35);
+          // "…un long pavé de texte…"
+          tl.to("#s1-h1", { opacity: 0, duration: 0.25 }, 4.5);
+          tl.from("#s1-h2", { opacity: 0, scale: 1.08, duration: 0.35, ease: "power2.out" }, 4.55);
+          tl.from("#s1-c2", { opacity: 0, scale: 0.5, duration: 0.4, ease: "back.out(2)" }, 4.65);
+          window.__timelines["s1-avant"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

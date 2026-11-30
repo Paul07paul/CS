@@ -1,0 +1,223 @@
+{
+ "_doc": "Before/after post. scenes=[start,dur,k]; sfx cue offsets are scene-local seconds.",
+ "duration": 53.75,
+ "scenes": {
+  "s1": [
+   0,
+   6.2,
+   1.0
+  ],
+  "s2": [
+   6.0,
+   5.1,
+   1.0
+  ],
+  "s3": [
+   10.9,
+   5.6,
+   1.0
+  ],
+  "s4": [
+   16.3,
+   18.9,
+   1.0
+  ],
+  "s5": [
+   35.0,
+   13.35,
+   1.0
+  ],
+  "s10": [
+   48.25,
+   5.5,
+   1.0
+  ]
+ },
+ "vo_offset": 0.4,
+ "_voice": "assets/audio/src/vo-charon-avant-apres.wav: FLORA Gemini 3.1 Flash TTS fr-FR Charon (run_m17ds9kdfgy6p3a28mwq2x7qh58k7djm), +2.0 s gap after 'En vidéo' and +1.5 s after 'envie d'y être'",
+ "sfx": {
+  "s1": [
+   [
+    "tick",
+    0.75
+   ],
+   [
+    "card",
+    0.35
+   ],
+   [
+    "click",
+    3.3
+   ],
+   [
+    "click",
+    4.6
+   ]
+  ],
+  "s2": [
+   [
+    "card",
+    0.05
+   ],
+   [
+    "tick",
+    1.0
+   ],
+   [
+    "tick",
+    1.6
+   ],
+   [
+    "tick",
+    2.2
+   ],
+   [
+    "tick",
+    2.8
+   ],
+   [
+    "whoosh",
+    3.45
+   ]
+  ],
+  "s3": [
+   [
+    "pop",
+    0.3
+   ],
+   [
+    "pop",
+    0.85
+   ],
+   [
+    "pop",
+    1.6
+   ],
+   [
+    "card",
+    2.3
+   ],
+   [
+    "card",
+    2.6
+   ],
+   [
+    "suck",
+    5.1
+   ]
+  ],
+  "s4": [
+   [
+    "impact",
+    0.1
+   ],
+   [
+    "swell",
+    0.2
+   ],
+   [
+    "whoosh_in",
+    1.15
+   ],
+   [
+    "glass",
+    1.9
+   ],
+   [
+    "click",
+    5.96
+   ],
+   [
+    "click",
+    6.98
+   ],
+   [
+    "click",
+    10.86
+   ],
+   [
+    "click",
+    12.07
+   ],
+   [
+    "tick",
+    13.2
+   ],
+   [
+    "chime",
+    15.5
+   ]
+  ],
+  "s5": [
+   [
+    "impact",
+    1.15
+   ],
+   [
+    "tick",
+    2.2
+   ],
+   [
+    "pop",
+    5.85
+   ],
+   [
+    "pop",
+    6.45
+   ],
+   [
+    "card",
+    7.15
+   ],
+   [
+    "ding",
+    13.2
+   ]
+  ],
+  "s10": [
+   [
+    "iris",
+    0.0
+   ],
+   [
+    "impact_big",
+    0.4
+   ],
+   [
+    "snap",
+    0.75
+   ],
+   [
+    "chime",
+    1.6
+   ]
+  ]
+ },
+ "global_sfx": [
+  [
+   "whoosh",
+   6.0
+  ],
+  [
+   "whoosh",
+   10.9
+  ],
+  [
+   "riser",
+   15.3
+  ],
+  [
+   "flash",
+   16.3
+  ],
+  [
+   "whoosh",
+   35.0
+  ]
+ ],
+ "music": {
+  "bpm": 128,
+  "drop": 16.38,
+  "end": 48.255
+ }
+}
