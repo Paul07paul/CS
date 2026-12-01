@@ -20,9 +20,9 @@ BPM = 128
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 DROP = 16.38  # "Maintenant…": the after video starts
-END = DROP + 17 * BAR  # final logo
+END = DROP + 46 * BAR  # final logo, after the client short and the outro
 OFF = DROP - 9 * BAR  # music under the whole "before" part, dull and filtered  # bar 0 starts here (negative = pre-roll)
-BRK0, BRK1 = DROP + 10 * BAR, DROP + 11 * BAR  # breath on "Votre bien mérite la même chose"
+BRK0, BRK1 = DROP + 20 * BAR, DROP + 21 * BAR  # falls inside the muted short window
 rng = np.random.default_rng(5)
 
 

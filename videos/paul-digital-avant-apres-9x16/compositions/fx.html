@@ -29,8 +29,9 @@
           const CUTS = [
             [6.0, 540, 900, "Le texte."],
             [10.9, 540, 1000, "Partout pareil."],
-            [16.3, 540, 960, "Après."],
-            [35.0, 540, 960, "Contact."],
+            [75.1, 540, 960, "Les formats."],
+            [86.2, 540, 960, "Les plateformes."],
+            [90.6, 540, 960, "Contact."],
           ];
           const LABELS = ["Avant."].concat(CUTS.map((c) => c[3]));
           const slot = document.getElementById("fx-slot");
@@ -45,7 +46,7 @@
           const bursts = document.getElementById("fx-bursts");
           const tl = gsap.timeline({ paused: true });
           tl.fromTo("#fx-label", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.25);
-          words.forEach((w, i) => { if (i) tl.set(w, { yPercent: 110 }, 0); });
+          words.forEach((w, i) => { if (i) gsap.set(w, { yPercent: 110 }); });
           CUTS.forEach(([t, fx, fy], i) => {
             const b = document.createElement("div");
             b.className = "fx-burst";
@@ -63,12 +64,18 @@
             tl.fromTo(words[i + 1], { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: "expo.out", immediateRender: false }, t + 0.05);
             tl.fromTo("#fx-dot", { scale: 1.8 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, t + 0.05);
           });
-          tl.to("#fx-label", { opacity: 0, x: -40, duration: 0.3, ease: "power2.in" }, 48.1);
+          tl.to("#fx-label", { opacity: 0, x: -40, duration: 0.3, ease: "power2.in" }, 102.5);
           // last cut into the white brand close
-          tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 48.2);
-          tl.to("#fx-flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, 48.3);
+          tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 102.58);
+          tl.to("#fx-flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, 102.68);
           // grain shimmer
-          tl.fromTo("#fx-grain", { x: 0, y: 0 }, { x: 3, y: 2, duration: 0.05, ease: "steps(1)", repeat: 1075, yoyo: true }, 0);
+          tl.fromTo("#fx-grain", { x: 0, y: 0 }, { x: 3, y: 2, duration: 0.05, ease: "steps(1)", repeat: 2143, yoyo: true }, 0);
+          // the client's short plays clean: label and grain leave before it, come back after it
+          tl.to(["#fx-label", "#fx-grain"], { opacity: 0, duration: 0.2 }, 19.35);
+          tl.fromTo("#fx-flash", { opacity: 0 }, { opacity: 1, duration: 0.08, immediateRender: false }, 19.47);
+          tl.to("#fx-flash", { opacity: 0, duration: 0.05 }, 19.56);
+          tl.to("#fx-grain", { opacity: 0.06, duration: 0.3 }, 75.1);
+          tl.to("#fx-label", { opacity: 1, duration: 0.3 }, 75.15);
           window.__timelines["fx"] = tl;
         })();
       </script>

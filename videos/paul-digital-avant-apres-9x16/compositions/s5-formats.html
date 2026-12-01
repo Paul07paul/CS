@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #s5-root { position: absolute; inset: 0; overflow: hidden; }
+        .s5-say { position: absolute; left: 0; width: 1080px; text-align: center; overflow: hidden; padding-bottom: 0.08em; font-weight: 800; font-size: 60px; letter-spacing: -0.02em; color: #F2F6FF; white-space: nowrap; }
+        .s5-say > span { display: block; }
+        #s5-x3 { position: absolute; inset: 0; perspective: 1400px; }
+        #s5-stage { position: absolute; inset: 0; perspective: 1800px; }
+        /* the phone: portrait first, then it turns to landscape */
+        #s5-phone { position: absolute; left: 540px; top: 1010px; width: 0; height: 0; }
+        #s5-port { position: absolute; left: -190px; top: -338px; width: 380px; height: 676px; border-radius: 40px; overflow: hidden; border: 6px solid #0C1220; background: #000; box-shadow: 0 0 50px rgba(26,105,250,0.5), 0 40px 80px rgba(0,0,0,0.6); }
+        #s5-port video { position: absolute; left: 0; top: 0; width: 368px; height: 664px; object-fit: cover; }
+        #s5-land { position: absolute; left: -480px; top: -270px; width: 960px; height: 540px; border-radius: 30px; overflow: hidden; border: 6px solid #0C1220; background: #000; box-shadow: 0 0 50px rgba(26,105,250,0.5), 0 40px 80px rgba(0,0,0,0.6); }
+        #s5-land video { position: absolute; left: 0; top: 0; width: 948px; height: 528px; object-fit: cover; }
+        .s5-logo { position: absolute; width: 130px; height: 130px; display: flex; align-items: center; justify-content: center; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.5)); }
+        .s5-logo img { max-width: 130px; max-height: 130px; }
+        #s5-lg0 { left: 70px; top: 700px; }
+        #s5-lg1 { left: 70px; top: 900px; }
+        #s5-lg2 { left: 880px; top: 700px; }
+        #s5-lg3 { left: 880px; top: 900px; }
+        #s5-lg4 { left: 475px; top: 1420px; }
+        .s5-mini { position: absolute; height: 58px; padding: 0 22px; border-radius: 29px; display: flex; align-items: center; font-weight: 800; font-size: 24px; color: #fff; background: rgba(26,105,250,0.85); border: 1.5px solid rgba(160,200,255,0.7); white-space: nowrap; }
+        #s5-m0 { left: 40px; top: 1080px; }
+        #s5-m1 { left: 40px; top: 1150px; }
+        #s5-row { position: absolute; left: 0; top: 1360px; width: 1080px; display: flex; justify-content: center; gap: 18px; }
+        #s5-row .chip { position: relative; height: 72px; font-size: 28px; padding: 0 28px 0 12px; }
+        #s5-row img { width: 52px; height: 52px; object-fit: contain; }
+      </style>
+      <div id="s5-root" data-composition-id="s5-formats" data-width="1080" data-height="1920">
+        <div id="s5-x3"></div>
+        <div id="s5-l1" class="s5-say" style="top:560px"><span id="s5-t1">Idéale pour vos réseaux</span></div>
+        <div id="s5-l2" class="s5-say" style="top:560px"><span id="s5-t2">Et aussi en <span class="blue">horizontal</span></span></div>
+        <div id="s5-stage">
+          <div id="s5-phone">
+            <div id="s5-port"><video id="s5-vp" src="assets/clips/short-full.mp4" muted playsinline data-start="0" data-duration="7.0" data-media-start="6.0"></video></div>
+            <div id="s5-land"><video id="s5-vl" src="assets/clips/horizontal.mp4" muted playsinline data-start="6.9" data-duration="4.4" data-media-start="0.3"></video></div>
+          </div>
+        </div>
+        <div id="s5-lg0" class="s5-logo"><img src="assets/img/tiktok.png" /></div>
+        <div id="s5-lg1" class="s5-logo"><img src="assets/img/instagram.png" /></div>
+        <div id="s5-m0" class="s5-mini">Reels</div>
+        <div id="s5-m1" class="s5-mini">Story</div>
+        <div id="s5-lg2" class="s5-logo"><img src="assets/img/shorts.png" /></div>
+        <div id="s5-lg3" class="s5-logo"><img src="assets/img/facebook.png" /></div>
+        <div id="s5-row">
+          <div id="s5-r0" class="chip"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/></svg></span>Vos annonces</div>
+          <div id="s5-r1" class="chip"><img src="assets/img/youtube.png" />YouTube</div>
+        </div>
+        <div id="s5-r2wrap" class="s5-say" style="top:1470px;font-size:44px"><span id="s5-r2">+ vos autres réseaux</span></div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          // "Ça, c'est la version short"
+          const x3 = PDExtrude(document.getElementById("s5-x3"), "VERSION\nSHORT", { size: 120, x: 540, y: 380, layers: 11, step: 6 });
+          tl.fromTo(x3, { z: -2200, rotationX: 45, rotationY: -50, scale: 0.6, opacity: 0 }, { z: 0, rotationX: 8, rotationY: -12, scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.35);
+          tl.to(x3, { rotationY: 12, rotationX: 2, duration: 5.0, ease: "sine.inOut" }, 0.95);
+          tl.from("#s5-port", { scale: 2.6, opacity: 0, duration: 0.6, ease: "expo.out" }, 0.4);
+          tl.from("#s5-t1", { yPercent: 115, duration: 0.45, ease: "expo.out" }, 2.4);
+          // logos pop as each network is named
+          [["#s5-lg0", 3.1], ["#s5-lg1", 3.44], ["#s5-m0", 4.12], ["#s5-m1", 4.63], ["#s5-lg2", 4.97], ["#s5-lg3", 5.65]].forEach(([s, t]) => {
+            tl.from(s, { opacity: 0, scale: 2.4, duration: 0.3, ease: "power3.out" }, t);
+            tl.to(s, { y: -10, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 3 }, t + 0.3);
+          });
+          // "Je peux aussi la faire en horizontal": the phone turns
+          tl.to(["#s5-lg0", "#s5-lg1", "#s5-lg2", "#s5-lg3", "#s5-m0", "#s5-m1"], { opacity: 0, scale: 0.6, duration: 0.3, ease: "power2.in" }, 6.35);
+          tl.to("#s5-t1", { yPercent: -115, duration: 0.3, ease: "power2.in" }, 6.35);
+          tl.to(x3, { opacity: 0, y: -400, duration: 0.35, ease: "power2.in" }, 6.35);
+          tl.to("#s5-port", { rotation: -90, scale: 1.4, opacity: 0, duration: 0.5, ease: "power3.in" }, 6.6);
+          tl.fromTo("#s5-land", { rotation: 90, scale: 0.7, opacity: 0 }, { rotation: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.4)", immediateRender: true }, 6.95);
+          tl.from("#s5-t2", { yPercent: 115, duration: 0.45, ease: "expo.out" }, 7.4);
+          // "pour vos annonces, pour YouTube, et pour vos autres réseaux"
+          tl.from("#s5-r0", { opacity: 0, scale: 2.2, duration: 0.3, ease: "power3.out" }, 9.05);
+          tl.from("#s5-r1", { opacity: 0, scale: 2.2, duration: 0.3, ease: "power3.out" }, 9.75);
+          tl.from("#s5-r2", { yPercent: 115, duration: 0.4, ease: "expo.out" }, 10.55);
+          tl.fromTo("#s5-land", { y: 0 }, { y: -12, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2, immediateRender: false }, 7.6);
+          window.__timelines["s5-formats"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

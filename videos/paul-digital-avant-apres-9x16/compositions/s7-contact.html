@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #s7-root { position: absolute; inset: 0; overflow: hidden; }
+        #s7-all { position: absolute; inset: 0; }
+        #s7-x3 { position: absolute; inset: 0; perspective: 1400px; }
+        .s7-say { position: absolute; left: 0; width: 1080px; text-align: center; overflow: hidden; padding-bottom: 0.08em; font-weight: 800; font-size: 56px; letter-spacing: -0.02em; color: #F2F6FF; white-space: nowrap; }
+        .s7-say > span { display: block; }
+        #s7-l1 { top: 660px; }
+        #s7-l2 { top: 732px; }
+        #s7-row { position: absolute; left: 0; top: 880px; width: 1080px; display: flex; justify-content: center; gap: 26px; }
+        #s7-row .chip { position: relative; height: 92px; border-radius: 46px; padding: 0 36px 0 12px; font-size: 36px; gap: 18px; }
+        #s7-row .chip .ic { width: 68px; height: 68px; border-radius: 34px; }
+        #s7-row .s7-lg { width: 64px; height: 64px; object-fit: contain; }
+        #s7-card { left: 60px; top: 1050px; width: 960px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+        #s7-mic { width: 92px; height: 92px; border-radius: 46px; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #3D86FF, #1A4FD0); box-shadow: 0 0 40px rgba(26,105,250,0.7), inset 0 2px 0 rgba(255,255,255,0.4); }
+        #s7-mic svg { width: 48px; height: 48px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        #s7-mail { font-weight: 800; font-size: 46px; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap; height: 60px; line-height: 60px; }
+        #s7-mail .c { display: inline-block; }
+        #s7-mail .dom { color: #6FB0FF; }
+        #s7-under { position: absolute; left: 160px; top: 1318px; width: 760px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, rgba(61,134,255,0), #5EB0FF 50%, rgba(61,134,255,0)); box-shadow: 0 0 16px #3D86FF; }
+      </style>
+      <div id="s7-root" data-composition-id="s7-contact" data-width="1080" data-height="1920">
+        <div id="s7-all">
+          <div id="s7-x3"></div>
+          <div id="s7-l1" class="s7-say"><span id="s7-t1">Envoyez-moi un message</span></div>
+          <div id="s7-l2" class="s7-say"><span id="s7-t2"><span class="blue">en privé</span></span></div>
+          <div id="s7-row">
+            <div id="s7-ig" class="chip"><img class="s7-lg" src="assets/img/instagram.png" />Instagram</div>
+            <div id="s7-fb" class="chip"><img class="s7-lg" src="assets/img/facebook.png" />Facebook</div>
+          </div>
+          <div id="s7-card" class="glass">
+            <div id="s7-mic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.8 6.8l8.2 6.2 8.2-6.2"/></svg></div>
+            <div id="s7-mail"></div>
+          </div>
+          <div id="s7-under"></div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          // the address is typed in step with the voice spelling it out
+          const MAIL = "paul.digital.contact@gmail.com";
+          const host = document.getElementById("s7-mail");
+          const chars = [...MAIL].map((ch, i) => {
+            const s = document.createElement("span");
+            s.className = "c" + (i >= 20 ? " dom" : "");
+            s.textContent = ch;
+            host.appendChild(s);
+            return s;
+          });
+          const tl = gsap.timeline({ paused: true });
+          tl.from("#s7-all", { scale: 0.6, opacity: 0, filter: "blur(20px)", duration: 0.45, ease: "power3.out" }, 0);
+          // "Vous êtes intéressé ?"
+          const x3 = PDExtrude(document.getElementById("s7-x3"), "INTÉRESSÉ ?", { size: 118, x: 540, y: 520, layers: 11, step: 6 });
+          tl.fromTo(x3, { z: -2200, rotationX: 50, rotationY: -50, scale: 0.6, opacity: 0 }, { z: 0, rotationX: 8, rotationY: -14, scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.95);
+          tl.to(x3, { rotationY: 12, rotationX: 2, duration: 6.0, ease: "sine.inOut" }, 1.55);
+          PDBurst(tl, document.getElementById("s7-x3"), 540, 520, 1.0, { r: 440, seed: 67, n: 20, dur: 1.4, hold: 1.0 });
+          // "Envoyez-moi un message en privé"
+          tl.from("#s7-t1", { yPercent: 115, duration: 0.5, ease: "expo.out" }, 2.5);
+          tl.from("#s7-t2", { yPercent: 115, duration: 0.5, ease: "expo.out" }, 3.1);
+          // "sur Instagram ou Facebook"
+          tl.from("#s7-ig", { opacity: 0, scale: 0.4, y: 40, duration: 0.55, ease: "back.out(2.2)" }, 4.5);
+          tl.from("#s7-fb", { opacity: 0, scale: 0.4, y: 40, duration: 0.55, ease: "back.out(2.2)" }, 5.4);
+          // "ou par mail : paul point digital point contact arobase gmail point com"
+          tl.from("#s7-card", { opacity: 0, y: 120, rotationX: -40, duration: 0.6, ease: "expo.out" }, 6.45);
+          tl.from("#s7-mic", { scale: 0, rotation: -30, duration: 0.5, ease: "back.out(2.4)" }, 6.65);
+          gsap.set(chars, { opacity: 0 });
+          const SEG = [[0, 4, 7.35, 0.2], [4, 12, 7.7, 0.55], [12, 20, 8.5, 0.45], [20, 21, 9.2, 0.05], [21, 26, 9.4, 0.35], [26, 30, 10.0, 0.45]];
+          SEG.forEach(([a, b, t, d]) => {
+            tl.fromTo(chars.slice(a, b), { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out", stagger: d / Math.max(1, b - a), immediateRender: false }, t);
+          });
+          tl.fromTo("#s7-under", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 10.7);
+          tl.to("#s7-card", { scale: 1.04, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 10.7);
+          window.__timelines["s7-contact"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -292,7 +292,7 @@ sfx = sfx[:N]
 
 # ---------------- voice ----------------
 voice = np.zeros((N, 2))
-vo_src = path("assets/audio/src/vo-charon-avant-apres.wav")
+vo_src = path("assets/audio/src/vo-charon-avant-apres-v2.wav")
 if os.path.exists(vo_src):
     v = load(vo_src)
     v = filt(v, "high", 70)
@@ -329,6 +329,18 @@ if os.path.exists(mu_src):
     mid = filt(music, "band", [300, 3500])
     music = music * duck[:, None] - mid * (0.35 * act)[:, None]
 
+# the client's short plays with its own soundtrack: our music and effects step out of the way
+if "short_window" in T:
+    a0, a1 = T["short_window"]
+    env_m = np.ones(N)
+    i0, i1 = int(a0 * SR), int(a1 * SR)
+    f = int(0.3 * SR)
+    env_m[i0 - f:i0] = np.linspace(1, 0, f)
+    env_m[i0:i1] = 0
+    env_m[i1:i1 + f] = np.linspace(0, 1, f)
+    music *= env_m[:, None]
+    sfx[i0:i1] = 0
+voice *= min(1.0, 0.89 / (np.abs(voice).max() + 1e-9))  # keep peaks under -1 dBFS
 save(path("assets/audio/vo.wav"), voice)
 save(path("assets/audio/music.wav"), music)
 sfx *= min(1.0, 0.25 / (np.abs(sfx).max() + 1e-9))  # soft: the voice stays on top

@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+        #s6-root { position: absolute; inset: 0; overflow: hidden; }
+        .s6-say { position: absolute; left: 0; width: 1080px; text-align: center; overflow: hidden; padding-bottom: 0.08em; font-weight: 800; font-size: 64px; letter-spacing: -0.02em; color: #F2F6FF; white-space: nowrap; }
+        .s6-say > span { display: block; }
+        #s6-all { position: absolute; inset: 0; }
+        #s6-row { position: absolute; left: 0; top: 760px; width: 1080px; display: flex; justify-content: center; gap: 36px; }
+        .s6-pf { display: flex; flex-direction: column; align-items: center; gap: 18px; font-weight: 800; font-size: 32px; color: #F2F6FF; }
+        .s6-ic { width: 260px; height: 260px; border-radius: 60px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 50px rgba(26,105,250,0.45), 0 24px 50px rgba(0,0,0,0.5); }
+        .s6-ic img { width: 100%; height: 100%; }
+        #s6-air { background: #fff; color: #FF385C; font-weight: 900; font-size: 62px; letter-spacing: -0.03em; }
+        #s6-more { position: absolute; left: 0; top: 1230px; width: 1080px; display: flex; justify-content: center; gap: 22px; }
+        #s6-more i { display: block; width: 120px; height: 120px; border-radius: 30px; background: linear-gradient(140deg, rgba(255,255,255,0.18), rgba(255,255,255,0.05)); border: 1.5px solid rgba(255,255,255,0.25); }
+        #s6-plus { position: absolute; left: 0; top: 1400px; width: 1080px; text-align: center; font-weight: 800; font-size: 56px; color: #7FB6FF; }
+      </style>
+      <div id="s6-root" data-composition-id="s6-plateformes" data-width="1080" data-height="1920">
+        <div id="s6-all">
+          <div id="s6-l1" class="s6-say" style="top:520px"><span id="s6-t1">Sur toutes les <span class="blue">plateformes</span></span></div>
+          <div id="s6-row">
+            <div id="s6-p1" class="s6-pf"><div id="s6-air" class="s6-ic">airbnb</div>Airbnb</div>
+            <div id="s6-p2" class="s6-pf"><div class="s6-ic"><img src="assets/img/leboncoin.png" /></div>Leboncoin</div>
+            <div id="s6-p3" class="s6-pf"><div class="s6-ic"><img src="assets/img/seloger.png" /></div>SeLoger</div>
+          </div>
+          <div id="s6-more"><i id="s6-m1"></i><i id="s6-m2"></i><i id="s6-m3"></i><i id="s6-m4"></i></div>
+          <div id="s6-plus">…et bien d'autres.</div>
+        </div>
+      </div>
+      <script>
+        (function () {
+          const tl = gsap.timeline({ paused: true });
+          tl.from("#s6-t1", { yPercent: 115, duration: 0.45, ease: "expo.out" }, 0.1);
+          // each platform slams in as it is named
+          tl.from("#s6-p1", { opacity: 0, scale: 3, duration: 0.3, ease: "power3.out" }, 1.25);
+          tl.from("#s6-p2", { opacity: 0, scale: 3, duration: 0.3, ease: "power3.out" }, 1.65);
+          tl.from("#s6-p3", { opacity: 0, scale: 3, duration: 0.3, ease: "power3.out" }, 2.25);
+          // "…et bien d'autres": the camera pulls back to reveal more slots
+          tl.from(["#s6-m1", "#s6-m2", "#s6-m3", "#s6-m4"], { opacity: 0, y: 40, duration: 0.3, ease: "power2.out", stagger: 0.07 }, 3.4);
+          tl.from("#s6-plus", { opacity: 0, scale: 1.8, duration: 0.35, ease: "power3.out" }, 3.5);
+          tl.fromTo("#s6-all", { scale: 1.12 }, { scale: 0.96, duration: 4.6, ease: "power1.inOut" }, 0);
+          window.__timelines["s6-plateformes"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

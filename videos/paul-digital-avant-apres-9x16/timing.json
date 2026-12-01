@@ -1,6 +1,6 @@
 {
- "_doc": "Before/after post. scenes=[start,dur,k]; sfx cue offsets are scene-local seconds.",
- "duration": 53.75,
+ "_doc": "Before/after v2. scenes=[start,dur,k]; sfx cue offsets are scene-local seconds. The client's short (s4) plays with its own sound: no music, voice or effects over it.",
+ "duration": 107.13,
  "scenes": {
   "s1": [
    0,
@@ -14,44 +14,66 @@
   ],
   "s3": [
    10.9,
-   5.6,
+   8.8,
    1.0
   ],
   "s4": [
-   16.3,
-   18.9,
+   19.6,
+   55.54,
    1.0
   ],
   "s5": [
-   35.0,
-   13.35,
+   75.0,
+   11.3,
+   1.0
+  ],
+  "s6": [
+   86.2,
+   4.6,
+   1.0
+  ],
+  "s7": [
+   90.6,
+   12.13,
    1.0
   ],
   "s10": [
-   48.25,
-   5.5,
+   102.63,
+   4.5,
    1.0
   ]
  },
- "vo_offset": 0.4,
- "_voice": "assets/audio/src/vo-charon-avant-apres.wav: FLORA Gemini 3.1 Flash TTS fr-FR Charon (run_m17ds9kdfgy6p3a28mwq2x7qh58k7djm), +2.0 s gap after 'En vidéo' and +1.5 s after 'envie d'y être'",
+ "vo_offset": 0.0,
+ "short_window": [
+  19.45,
+  75.1
+ ],
+ "_voice": "assets/audio/src/vo-charon-avant-apres-v2.wav = take2.wav[0:19.1] at 0.4 s + outro1.wav (FLORA run_m174ae9mwvbk0n0mk65mydnhwn8k9ec1) at 75.4 s",
  "sfx": {
   "s1": [
+   [
+    "whoosh_in",
+    0.25
+   ],
    [
     "tick",
     0.75
    ],
    [
-    "card",
-    0.35
+    "whoosh",
+    3.15
    ],
    [
     "click",
-    3.3
+    3.35
+   ],
+   [
+    "whoosh",
+    4.62
    ],
    [
     "click",
-    4.6
+    4.65
    ]
   ],
   "s2": [
@@ -60,24 +82,20 @@
     0.05
    ],
    [
-    "tick",
-    1.0
-   ],
-   [
-    "tick",
-    1.6
+    "whoosh",
+    1.55
    ],
    [
     "tick",
     2.2
    ],
    [
-    "tick",
-    2.8
-   ],
-   [
     "whoosh",
     3.45
+   ],
+   [
+    "pop",
+    3.6
    ]
   ],
   "s3": [
@@ -94,84 +112,134 @@
     1.6
    ],
    [
-    "card",
+    "whoosh_in",
     2.3
    ],
    [
-    "card",
-    2.6
+    "pop",
+    2.9
    ],
    [
     "suck",
     5.1
-   ]
-  ],
-  "s4": [
+   ],
    [
     "impact",
-    0.1
+    5.45
    ],
    [
-    "swell",
-    0.2
+    "pop",
+    7.3
    ],
    [
-    "whoosh_in",
-    1.15
+    "riser",
+    7.5
    ],
    [
-    "glass",
-    1.9
-   ],
-   [
-    "click",
-    5.96
-   ],
-   [
-    "click",
-    6.98
-   ],
-   [
-    "click",
-    10.86
-   ],
-   [
-    "click",
-    12.07
-   ],
-   [
-    "tick",
-    13.2
-   ],
-   [
-    "chime",
-    15.5
+    "whoosh",
+    8.5
    ]
   ],
   "s5": [
    [
     "impact",
-    1.15
+    0.35
    ],
    [
-    "tick",
-    2.2
-   ],
-   [
-    "pop",
-    5.85
+    "whoosh_in",
+    0.4
    ],
    [
     "pop",
-    6.45
+    3.1
+   ],
+   [
+    "pop",
+    3.44
+   ],
+   [
+    "pop",
+    4.12
+   ],
+   [
+    "pop",
+    4.63
+   ],
+   [
+    "pop",
+    4.97
+   ],
+   [
+    "pop",
+    5.65
+   ],
+   [
+    "whoosh",
+    6.6
    ],
    [
     "card",
-    7.15
+    6.95
+   ],
+   [
+    "pop",
+    9.05
+   ],
+   [
+    "pop",
+    9.75
+   ],
+   [
+    "tick",
+    10.55
+   ]
+  ],
+  "s6": [
+   [
+    "tick",
+    0.1
+   ],
+   [
+    "impact",
+    1.25
+   ],
+   [
+    "impact",
+    1.65
+   ],
+   [
+    "impact",
+    2.25
+   ],
+   [
+    "pop",
+    3.5
+   ]
+  ],
+  "s7": [
+   [
+    "impact",
+    0.95
+   ],
+   [
+    "tick",
+    2.5
+   ],
+   [
+    "pop",
+    4.5
+   ],
+   [
+    "pop",
+    5.4
+   ],
+   [
+    "card",
+    6.45
    ],
    [
     "ding",
-    13.2
+    10.7
    ]
   ],
   "s10": [
@@ -182,10 +250,6 @@
    [
     "impact_big",
     0.4
-   ],
-   [
-    "snap",
-    0.75
    ],
    [
     "chime",
@@ -203,21 +267,21 @@
    10.9
   ],
   [
-   "riser",
-   15.3
-  ],
-  [
-   "flash",
-   16.3
+   "impact",
+   75.1
   ],
   [
    "whoosh",
-   35.0
+   86.2
+  ],
+  [
+   "whoosh",
+   90.6
   ]
  ],
  "music": {
   "bpm": 128,
   "drop": 16.38,
-  "end": 48.255
+  "end": 102.63
  }
 }
