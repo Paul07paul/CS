@@ -51,27 +51,27 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="107.13" data-width="1080" data-height="1920">
-      <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html" data-start="0" data-duration="107.13" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="101.505" data-width="1080" data-height="1920">
+      <div id="bg" data-composition-id="bg" data-composition-src="compositions/bg.html" data-start="0" data-duration="101.505" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       <div id="cam" style="position:absolute;inset:0;transform-origin:50% 50%">
         <div id="s1" data-composition-id="s1-avant" data-composition-src="compositions/s1-avant.html" data-start="0" data-duration="6.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
         <div id="s2" data-composition-id="s2-texte" data-composition-src="compositions/s2-texte.html" data-start="6.0" data-duration="5.1" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
         <div id="s3" data-composition-id="s3-plateformes" data-composition-src="compositions/s3-plateformes.html" data-start="10.9" data-duration="8.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-        <div id="s4" data-composition-id="s4-short" data-composition-src="compositions/s4-short.html" data-start="19.6" data-duration="55.54" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-        <div id="s5" data-composition-id="s5-formats" data-composition-src="compositions/s5-formats.html" data-start="75.0" data-duration="11.3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-        <div id="s6" data-composition-id="s6-plateformes" data-composition-src="compositions/s6-plateformes.html" data-start="86.2" data-duration="4.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-        <div id="s7" data-composition-id="s7-contact" data-composition-src="compositions/s7-contact.html" data-start="90.6" data-duration="12.13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-        <div id="s10" data-composition-id="s10-final" data-composition-src="compositions/s10-final.html" data-start="102.63" data-duration="4.5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="s4" data-composition-id="s4-short" data-composition-src="compositions/s4-short.html" data-start="19.6" data-duration="49.915" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="s5" data-composition-id="s5-formats" data-composition-src="compositions/s5-formats.html" data-start="69.375" data-duration="11.3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="s6" data-composition-id="s6-plateformes" data-composition-src="compositions/s6-plateformes.html" data-start="80.575" data-duration="4.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="s7" data-composition-id="s7-contact" data-composition-src="compositions/s7-contact.html" data-start="84.975" data-duration="12.13" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+        <div id="s10" data-composition-id="s10-final" data-composition-src="compositions/s10-final.html" data-start="97.005" data-duration="4.5" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
       </div>
-      <div id="fx" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="107.13" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <audio id="vo" src="assets/audio/vo.wav" data-start="0" data-duration="107.13" data-track-index="10" data-volume="1"></audio>
-      <audio id="music" src="assets/audio/music.wav" data-start="0" data-duration="107.13" data-track-index="11" data-volume="1"></audio>
-      <audio id="sfx" src="assets/audio/sfx.wav" data-start="0" data-duration="107.13" data-track-index="12" data-volume="1"></audio>
+      <div id="fx" data-composition-id="fx" data-composition-src="compositions/fx.html" data-start="0" data-duration="101.505" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="vo" src="assets/audio/vo.wav" data-start="0" data-duration="101.505" data-track-index="10" data-volume="1"></audio>
+      <audio id="music" src="assets/audio/music.wav" data-start="0" data-duration="101.505" data-track-index="11" data-volume="1"></audio>
+      <audio id="sfx" src="assets/audio/sfx.wav" data-start="0" data-duration="101.505" data-track-index="12" data-volume="1"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
       // camera rig: dive into the outgoing scene, slam back on the new one, shake on the hit
-      const CUTS = [[6.0, 540, 900, 1], [10.9, 540, 1000, 1], [75.1, 540, 960, 0], [86.2, 540, 960, 1], [90.6, 540, 960, 1], [102.63, 540, 1050, 1]];
+      const CUTS = [[6.0, 540, 900, 1], [10.9, 540, 1000, 1], [69.475, 540, 960, 0], [80.575, 540, 960, 1], [84.975, 540, 960, 1], [97.005, 540, 1050, 1]];
       const SHAKE = [[0, 0], [14, -9], [-12, 8], [9, -6], [-6, 4], [3, -2], [0, 0]];
       CUTS.forEach(([t, fx, fy, dive]) => {
         // no dive out of the client's short: it must end untouched
@@ -80,7 +80,7 @@
         tl.to("#cam", { keyframes: SHAKE.map(([x, y]) => ({ x: x, y: y, duration: 0.04 })), ease: "none" }, t);
       });
       // soft impacts on the strong words
-      [0.8, 5.5, 13.95, 16.45, 78.5, 82.4, 91.6, 102.0].forEach((t) => {
+      [0.8, 5.5, 13.95, 16.45, 72.875, 76.775, 85.975, 96.375].forEach((t) => {
         tl.to("#cam", { keyframes: SHAKE.map(([x, y]) => ({ x: x * 0.6, y: y * 0.6, duration: 0.04 })), ease: "none" }, t);
       });
       window.__timelines["main"] = tl;

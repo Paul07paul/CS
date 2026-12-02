@@ -1,6 +1,6 @@
 {
- "_doc": "Before/after v2. scenes=[start,dur,k]; sfx cue offsets are scene-local seconds. The client's short (s4) plays with its own sound: no music, voice or effects over it.",
- "duration": 107.13,
+ "_doc": "Before/after v2. scenes=[start,dur,k]; sfx cue offsets are scene-local seconds. The client's short (s4) plays with its own sound: no music, voice or effects over it. The short is cut at 49.915 s, before its own logo outro.",
+ "duration": 101.505,
  "scenes": {
   "s1": [
    0,
@@ -19,26 +19,26 @@
   ],
   "s4": [
    19.6,
-   55.54,
+   49.915,
    1.0
   ],
   "s5": [
-   75.0,
+   69.375,
    11.3,
    1.0
   ],
   "s6": [
-   86.2,
+   80.575,
    4.6,
    1.0
   ],
   "s7": [
-   90.6,
+   84.975,
    12.13,
    1.0
   ],
   "s10": [
-   102.63,
+   97.005,
    4.5,
    1.0
   ]
@@ -46,9 +46,9 @@
  "vo_offset": 0.0,
  "short_window": [
   19.45,
-  75.1
+  69.515
  ],
- "_voice": "assets/audio/src/vo-charon-avant-apres-v2.wav = take2.wav[0:19.1] at 0.4 s + outro1.wav (FLORA run_m174ae9mwvbk0n0mk65mydnhwn8k9ec1) at 75.4 s",
+ "_voice": "assets/audio/src/vo-charon-avant-apres-v2.wav = take2.wav[0:19.1] at 0.4 s + outro1.wav (FLORA run_m174ae9mwvbk0n0mk65mydnhwn8k9ec1) at 69.775 s",
  "sfx": {
   "s1": [
    [
@@ -268,20 +268,20 @@
   ],
   [
    "impact",
-   75.1
+   69.475
   ],
   [
    "whoosh",
-   86.2
+   80.575
   ],
   [
    "whoosh",
-   90.6
+   84.975
   ]
  ],
  "music": {
   "bpm": 128,
   "drop": 16.38,
-  "end": 102.63
+  "end": 97.005
  }
 }
